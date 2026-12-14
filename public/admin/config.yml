@@ -6,7 +6,7 @@
 
 backend:
   name: github
-  repo: SOFMinAUS/think-beyond-website
+  repo: SOFMinAUS/website-think-beyond
   branch: main
   # The repository is public, so sign-in only asks GitHub for access to public
   # repositories. If the repository is ever made private, change this to "repo".
