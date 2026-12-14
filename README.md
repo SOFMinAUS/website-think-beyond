@@ -16,6 +16,7 @@ on a server, there is no database, and the build uses no third-party packages.
 | `public/` | Copied to the site as it is: `css/`, `js/`, `fonts/`, `images/` and the CMS in `admin/` |
 | `build.mjs` | The build script. Uses only Node.js itself |
 | `netlify.toml` | Tells Netlify to run `node build.mjs` and publish `_site/` |
+| `.github/workflows/publish.yml` | Publishes the site when an editor selects Publish Changes in the CMS |
 
 `_site/` is the built website. Netlify makes it on every change; it is never committed.
 
@@ -29,8 +30,31 @@ The CMS edits the files in `content/`:
   its own page at `/case-studies/<name>/`.
 - **Contact details** – the phone, email, LinkedIn link and offices in every page's footer.
 
-Every save is a commit to `main`, which Netlify builds and publishes within a couple of minutes.
-Each publish uses one Netlify deploy, so make all the changes to an entry, then save once.
+Every save is a commit to `main`, but saving doesn't publish the site. Each publish is one Netlify
+deploy (15 credits), however many saves it includes, so changes are published only on request:
+
+- **Save without Publishing** (the default) saves the change for the next publish.
+- **Save and Publish** saves the change and publishes everything saved so far.
+- **Publish Changes** in the CMS account menu publishes everything saved so far. It runs the
+  *Publish website* workflow (`.github/workflows/publish.yml`), which you can also run from the
+  repository's Actions tab on GitHub.
+- **Trigger deploy → Deploy project** in Netlify's Deploys page does the same, for whoever has the
+  Netlify login.
+
+Deleting an entry or an image publishes straight away. A commit pushed from GitHub Desktop or the
+GitHub website also publishes everything saved so far, unless its message contains `[skip ci]`.
+
+How it works: `skip_ci: true` in `public/admin/config.yml` makes the CMS start each commit message
+with `[skip ci]`, and Netlify doesn't build commits marked that way.
+
+### One-time setup for Publish Changes
+
+1. In Netlify: **Project configuration → Developer settings → Continuous deployment → Build hooks →
+   Add build hook**. Name it `Publish Changes`, choose the `main` branch, save, and copy the URL.
+2. In GitHub: this repository's **Settings → Secrets and variables → Actions → New repository secret**.
+   Name it `NETLIFY_BUILD_HOOK` and paste the URL.
+
+Anyone with the URL can make Netlify publish the site, so keep it only in that secret (and 1Password).
 
 ## Changing pages, layout and styles
 

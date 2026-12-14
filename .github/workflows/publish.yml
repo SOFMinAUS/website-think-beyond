@@ -1,0 +1,31 @@
+# Publishes the website on request: when an editor selects "Publish Changes" in the
+# CMS, or when someone selects "Run workflow" for it on GitHub's Actions tab.
+#
+# It asks Netlify to build and publish the latest version of the main branch through
+# a Netlify build hook, kept in the repository secret NETLIFY_BUILD_HOOK.
+# It uses no third-party actions and gets no access to the repository.
+
+name: Publish website
+
+on:
+  repository_dispatch:
+    types: [sveltia-cms-publish]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask Netlify to build and publish the site
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "::error::Add the Netlify build hook URL as the repository secret NETLIFY_BUILD_HOOK."
+            exit 1
+          fi
+          curl --fail --silent --show-error -X POST -d '{}' "$HOOK"
+          echo "Netlify is building the site. It's usually live within a couple of minutes."

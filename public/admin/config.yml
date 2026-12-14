@@ -1,7 +1,8 @@
 # Sveltia CMS settings for the Think Beyond website.
 #
 # Editors sign in at /admin/ with their GitHub account. Every save is a commit to the
-# main branch, which Netlify then builds and publishes: one deploy (15 credits) per save.
+# main branch. The site is published only when someone asks for it (see skip_ci below),
+# and each publish is one Netlify deploy (15 credits), however many saves it includes.
 
 backend:
   name: github
@@ -12,6 +13,11 @@ backend:
   auth_scope: public_repo
   # Sign-in goes through Netlify's GitHub OAuth provider (the default base_url,
   # https://api.netlify.com), set up in Netlify under Project configuration > Security.
+  # Saves don't publish the site by themselves: each commit is marked [skip ci], which
+  # Netlify skips. To publish, use "Save and Publish" when saving, "Publish Changes" in
+  # the account menu (runs .github/workflows/publish.yml), or Netlify's Trigger deploy.
+  # Deleting an entry or an image always publishes straight away.
+  skip_ci: true
 
 # Where images uploaded in the CMS are saved, and their address on the site.
 media_folder: public/images/uploads
