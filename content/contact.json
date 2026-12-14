@@ -1,0 +1,15 @@
+{
+  "phone": "03 9448 2364",
+  "email": "info@think-beyond.com.au",
+  "linkedin": "https://www.linkedin.com/company/think-beyond-australia/",
+  "offices": [
+    {
+      "city": "Melbourne",
+      "address": "Level 1 / 387 Clarendon St\nSouth Melbourne, VIC 3205"
+    },
+    {
+      "city": "Sydney",
+      "address": "383 George Street\nSydney, NSW 2000"
+    }
+  ]
+}

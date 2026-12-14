@@ -1,0 +1,269 @@
+/* Think Beyond – site styles */
+:root{
+  --yellow:#FACC01; --dark:#24252A; --brown:#463D36; --text:#000; --grey:#58595B;
+  --bg:#FAFDFF; --bg-alt:#F3F7F9; --cream:#FFFBE7; --line:#463D36;
+  --max:1448px;                 /* widest content area */
+  --pad:clamp(20px,6vw,90px);   /* page side margins */
+  --header-h:82px;
+  --fs-text:1.25rem;            /* 20px: paragraphs, menu, principles and testimonials */
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Roboto",sans-serif;font-weight:300;font-size:var(--fs-text);line-height:1.6;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+b,strong{font-weight:500}
+h1,h2,h3{font-weight:300;line-height:1.1;margin:0 0 .6em}
+h2{font-size:clamp(1.9rem,3.4vw,2.9rem)}
+h3{font-size:1.5rem;font-weight:400}
+p{margin:0 0 1.2em}
+main img+p{margin-top:1.2em}
+[id]{scroll-margin-top:calc(var(--header-h) + 16px)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.wrap.narrow{max-width:900px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:#fff;color:#000;padding:8px 12px}
+.skip:focus{left:8px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.light{font-weight:300}
+.ul{font-weight:700;box-shadow:inset 0 -6px 0 var(--yellow);padding-bottom:2px}
+.y{color:var(--yellow)}
+.center{display:flex;justify-content:center}
+.m-only{display:none}
+
+/* ================= header ================= */
+/* Sits over the hero image; on pages without a hero it has a dark background. */
+.site-header{position:absolute;top:0;left:0;right:0;z-index:60;color:#fff}
+.no-hero .site-header{background:var(--dark)}
+.no-hero main{padding-top:var(--header-h)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:var(--header-h);max-width:calc(var(--max) + 64px);margin:0 auto;padding:0 32px}
+.logo{display:block;flex:none;color:inherit;text-decoration:none}
+.logo img{height:40px;width:auto}
+.logo .logo-dark{display:none}
+.logo-text{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:1.7rem;letter-spacing:.04em;text-transform:uppercase;color:inherit;border-top:5px solid var(--yellow);padding-top:2px;display:inline-block}
+.site-nav ul{list-style:none;margin:0;padding:0;display:flex;align-items:center;gap:clamp(16px,2.2vw,30px)}
+.site-nav a{display:block;color:inherit;text-decoration:none;font-size:var(--fs-text);font-weight:300;line-height:1.2;padding:4px 0 2px;border-bottom:3px solid transparent;white-space:nowrap}
+.site-nav a:hover,.site-nav a.active{border-bottom-color:var(--yellow)}
+.nav-toggle{display:none}
+
+/* Sticky header: once the normal header has scrolled out of view, js/site.js adds
+   .is-stuck and the header slides down from the top on a light background. */
+.site-header.is-stuck{position:fixed;background:var(--bg-alt);color:var(--dark);box-shadow:0 1px 0 rgba(36,37,42,.08);animation:tb-slide-down .35s ease-out}
+.site-header.is-stuck .logo-light{display:none}
+.site-header.is-stuck .logo-dark{display:block}
+@keyframes tb-slide-down{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+
+/* ================= buttons ================= */
+.btn{display:inline-block;padding:14px 28px;text-decoration:none;font-weight:300;font-size:1.1rem;line-height:1.4;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:background .2s,color .2s,border-color .2s}
+.btn-primary{background:var(--yellow);color:#000;border-color:var(--yellow)}
+.btn-primary:hover{background:#fff;border-color:#fff}
+.btn-outline{border-color:#000;color:#000}
+.btn-outline::before,.arrow-link::before{content:"→";margin-right:12px}
+.btn-outline:hover{background:var(--yellow);border-color:var(--yellow);color:#000}
+.btn-outline-yellow{display:block;text-align:center;border-color:var(--yellow);font-size:.95rem;padding:10px 20px}
+.btn-outline-yellow:hover{background:var(--yellow);color:#000}
+.arrow-link{text-decoration:none;font-size:1.1rem}.arrow-link::before{content:"↳"}
+.arrow-link:hover{box-shadow:inset 0 -3px 0 var(--yellow)}
+
+/* ================= heroes ================= */
+/* The image always fills the page width. The window showing it is at most
+   --hero-max tall (cropping the top and bottom equally); when the page is narrow
+   enough that the whole image fits, the window shrinks with it so there is no
+   blank space. --hero-ratio is the image's height ÷ width: .4385 by default, with
+   the home and About Us heroes set below (as classes, not inline styles, so the
+   Content Security Policy can block inline styles). */
+.page-hero,.home-hero{--hero-ratio:.4385;--hero-max:660px;--hero-floor:0px;position:relative;isolation:isolate;display:flex;color:#fff;background:var(--dark);
+  min-height:clamp(var(--hero-floor),calc(100vw * var(--hero-ratio)),var(--hero-max))}
+.home-hero{--hero-ratio:.585;--hero-max:100vh}
+.page-hero.hero-about{--hero-ratio:.595}
+.hero-bg,.page-hero .img-missing,.home-hero .img-missing{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:center}
+.page-hero .img-missing,.home-hero .img-missing{background:#33353b;border:0;color:#8d9096;align-items:flex-start;padding-top:calc(var(--header-h) + 4px)}
+.page-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(36,37,42,.44),rgba(34,34,34,.7))}
+.hero-inner{display:flex;flex-direction:column;width:100%;padding-top:calc(var(--header-h) + clamp(12px,2.5vw,40px));padding-bottom:clamp(28px,3.5vw,56px)}
+
+/* "BE BOLD": the BE graphic is sized to the word's capital height, so the tops and
+   the baselines line up. (The em values are a fallback for older browsers.) */
+.be-lockup{margin:auto 0;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:clamp(3.375rem,6vw,5.25rem);line-height:1;text-transform:uppercase;white-space:nowrap}
+.be-lockup img{display:inline-block;vertical-align:baseline;width:auto;height:.914em;margin:0 .2em -.214em 0}
+@supports (height:1cap){.be-lockup img{height:1.3063cap;margin-bottom:-.3063cap}}
+.hero-title{margin:0 0 0 auto;padding-top:clamp(20px,3vw,48px);font-size:clamp(2.125rem,4.2vw,3.625rem);line-height:1.3;width:fit-content;max-width:100%}
+
+/* home hero: rotating words */
+.home-hero-inner{width:100%;display:flex;align-items:center;justify-content:center;padding:var(--header-h) 16px 24px}
+.ticker{--row:calc(1.3em + 20px);display:flex;align-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:3.375rem;text-transform:uppercase}
+.ticker-be{flex:none;height:1.66em;width:auto;position:relative;top:.25em}
+.ticker-window{height:calc(var(--row) * 5);clip-path:inset(0 -60% 0 -20%)}
+.ticker-list{list-style:none;margin:0;padding:0}
+.ticker-list li{height:var(--row);line-height:var(--row);padding-left:clamp(24px,3vw,40px);white-space:nowrap;color:rgba(255,255,255,.3);transition:color .4s ease,transform .4s ease}
+.ticker-list li.is-middle{color:#fff;transform:scale(1.1)}
+
+/* ================= sections ================= */
+.section{padding:clamp(40px,6vw,96px) 0}
+.section.white{background:#fff}
+.section.alt{background:var(--bg-alt)}
+.section.cream{background:var(--cream)}
+.section.grey{background:#F0F0F0}
+.section.dark{background:var(--dark);color:#fff}
+.section.brown{background:var(--brown);color:#fff}
+.section.yellow{background:var(--yellow);color:#000}
+.section.tight-bottom{padding-bottom:clamp(20px,3vw,40px)}
+.section.dark a:not(.btn),.section.brown a:not(.btn){color:#fff}
+.section.dark .btn-outline,.section.brown .btn-outline{border-color:var(--yellow);color:#fff}
+.section.dark .btn-outline:hover,.section.brown .btn-outline:hover{color:#000}
+.section.yellow .btn-outline:hover{background:var(--dark);border-color:var(--dark);color:#fff}
+/* a dark last section keeps a strip of white above the (also dark) footer */
+main:has(>.section.dark:last-child){padding-bottom:clamp(30px,5vw,70px)}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,80px);align-items:center}
+.split.top{align-items:start}
+.split.reverse>:first-child{order:2}
+.split.wide-left{grid-template-columns:1.9fr 1fr}
+.split.narrow-left{grid-template-columns:1fr 1.7fr}
+.lead{font-size:clamp(1.25rem,1.9vw,1.6rem);line-height:1.45}
+.lead.big{font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.3}
+.lead.tight{line-height:1.12}
+.lead.narrow{max-width:620px}
+.sm-top{margin-top:1.4em}
+.narrow-text{max-width:820px;margin-bottom:40px}
+.section.dark .narrow-text{margin-bottom:0}
+.display{font-size:clamp(2.4rem,5.4vw,4.6rem);margin-bottom:.5em}
+.service .display{font-size:clamp(2.25rem,4.6vw,3.625rem)}
+.home-title{line-height:1.08}
+.h-ul{width:fit-content;border-bottom:5px solid var(--yellow);padding-bottom:4px}
+.h-sm{font-size:clamp(1.7rem,2.8vw,2.4rem);line-height:1.2}
+.h-page{font-size:clamp(2.2rem,4.4vw,3.6rem)}
+.h-page.bold{font-weight:700;font-size:clamp(2.6rem,5.6vw,4.6rem)}
+.rounded{border-radius:18px}
+.pledge{max-width:260px}
+.bullets{padding-left:1.4em;margin:0 0 1.4em}.bullets li{margin:.15em 0}
+.bullets.lead a{text-decoration:none}.bullets.lead a:hover{box-shadow:inset 0 -3px 0 var(--yellow)}
+.service .split{margin-top:clamp(20px,3vw,48px)}
+
+/* about: principles and executive team */
+.principles{margin:0;border-top:1px solid var(--line)}
+.principles div{border-bottom:1px solid var(--line);padding:26px 0}
+.principles dt{font-size:1.7rem;margin-bottom:6px}
+.principles dd{margin:0;font-size:var(--fs-text)}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,56px) clamp(20px,3vw,40px);margin-top:40px}
+.team-card{background:#F9FAFA}
+.team-photo{aspect-ratio:916/960;background:#EAEEEE;overflow:hidden}
+.team-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.team-card h3{font-size:1.35rem;font-weight:400;margin:22px 0 .5em;transition:color .3s ease}
+.team-card .arrow-link{display:inline-block;margin-bottom:6px}
+.team-card:hover .team-photo img,.team-card:focus-within .team-photo img{transform:scale(1.1)}
+.team-card:hover h3,.team-card:focus-within h3{color:var(--yellow)}
+
+/* logos and case study cards */
+.logo-strip{display:grid;grid-template-columns:repeat(6,1fr);gap:24px;align-items:center}
+.logo-strip img{max-height:90px;margin:0 auto;object-fit:contain}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px);margin-top:32px}
+.case-img{display:block;position:relative;aspect-ratio:1/1.05;background:#EAEEEE;overflow:hidden;margin-bottom:20px}
+.case-img img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:22px;bottom:16px;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;font-weight:400;color:var(--dark);background:rgba(255,255,255,.85);padding:3px 8px}
+.case-card h3{font-weight:300;font-size:1.35rem;line-height:1.3;min-height:3.9em}
+.case-card h3 a{text-decoration:none}.case-card h3 a:hover{box-shadow:inset 0 -3px 0 var(--yellow)}
+
+/* testimonials */
+.quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,70px) clamp(30px,5vw,70px);max-width:980px;margin:0 auto}
+.quote{margin:0}
+.quote-logo{height:60px;display:flex;align-items:center;margin-bottom:14px}
+.quote-logo img{max-height:56px;max-width:140px;object-fit:contain}
+.quote blockquote{margin:0 0 18px;font-weight:400;font-size:var(--fs-text);line-height:1.55}
+.quote figcaption{font-size:.8rem;line-height:1.5}
+
+/* partners */
+.partner-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,110px) clamp(40px,7vw,100px)}
+.partner-logo{height:110px;display:flex;align-items:center;margin-bottom:18px}
+.partner-logo img{max-height:100px;max-width:260px;object-fit:contain}
+details.more summary{cursor:pointer;list-style:none;font-size:1.2rem;width:fit-content}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::before{content:"↓";margin-right:12px;font-size:.9em}
+details.more[open] summary::before{content:"↑"}
+details.more summary:hover{box-shadow:inset 0 -3px 0 var(--yellow)}
+details.more .more-close,details.more[open] .more-open{display:none}
+details.more[open] .more-close{display:inline}
+details.more[open]{display:flex;flex-direction:column}
+details.more[open] summary{order:2}
+
+/* case study pages and privacy policy */
+.case-layout{display:grid;grid-template-columns:minmax(240px,1fr) 2.1fr;gap:clamp(30px,6vw,110px);align-items:start}
+.case-side{position:sticky;top:calc(var(--header-h) + 24px)}
+.back::before{content:"←"}
+.case-side-img{margin:26px 0;background:#EAEEEE;aspect-ratio:1/1;overflow:hidden}
+.case-side-img img{width:100%;height:100%;object-fit:cover}
+.side-h{font-size:1.25rem;font-weight:400;margin-bottom:6px}
+.cap-list{list-style:none;padding:0;margin:0 0 30px}
+.cap-list li{padding:14px 0;border-bottom:1px solid var(--line)}
+.highlight{font-size:1.7rem;line-height:1.25;font-weight:400;border-left:6px solid var(--yellow);padding-left:18px}
+.case-body h1{margin-bottom:.9em}
+.case-body h2{font-size:1.7rem;font-weight:400;margin:1.6em 0 .5em}
+.case-body .bullets li{margin:.5em 0}
+.legal h3{margin-top:1.8em;font-size:1.35rem}
+.legal h2{margin-top:1.4em}
+.legal a{box-shadow:inset 0 -2px 0 var(--yellow);text-decoration:none}
+
+/* missing-image placeholder (shows the expected file path) */
+.img-missing{background:#EAEEEE;color:var(--grey);font-size:.72rem;font-weight:400;display:flex;align-items:center;justify-content:center;text-align:center;min-height:120px;height:100%;width:100%;padding:10px;word-break:break-all;border:1px dashed #b9c0c4}
+
+/* ================= footer ================= */
+.site-footer{background:var(--dark);color:#fff;padding:clamp(48px,6vw,90px) 0 28px}
+.site-footer a{color:#fff;text-decoration:none}.site-footer a:hover{box-shadow:inset 0 -2px 0 var(--yellow)}
+.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px)}
+.footer-logo{display:inline-block}
+.footer-logo img{height:44px;width:auto;margin-bottom:28px}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:1.15rem}
+.footer-cols h3{font-size:1.15rem;font-weight:300;margin:0 0 6px}
+.footer-cols h3+p{font-size:.92rem;line-height:1.45;margin-bottom:22px}
+.footer-cols p{margin:0 0 12px}
+.footer-tagline{font-size:clamp(2rem,4vw,3.3rem);line-height:1.1;margin-bottom:28px}
+.footer-network{display:flex;gap:22px;align-items:center;font-size:.9rem;max-width:520px}
+.footer-network p{margin:0}.footer-network .img-missing{min-height:60px;width:92px;flex:none}
+.footer-legal{display:flex;gap:24px;font-size:.9rem;margin-top:clamp(40px,6vw,80px)}
+
+/* ================= tablet and phone ================= */
+@media (max-width:900px){
+  .m-only{display:revert}.d-only{display:none!important}
+  .split,.split.wide-left,.split.narrow-left,.footer-grid,.partner-grid,.quote-grid{grid-template-columns:1fr}
+  .split.reverse>:first-child{order:0}
+  .team-grid,.card-grid{grid-template-columns:1fr 1fr}
+  .logo-strip{grid-template-columns:repeat(3,1fr)}
+  .case-layout{grid-template-columns:1fr}.case-side{position:static}.case-side-img{max-width:340px}
+  .footer-logo img{height:110px}
+
+  /* header and full-screen menu */
+  .header-inner{padding:0 16px}
+  .logo{position:relative;z-index:2}
+  .logo img{height:clamp(30px,9vw,38px)}
+  .nav-toggle{display:block;position:relative;z-index:2;background:none;border:0;padding:8px 0 8px 8px;cursor:pointer;color:inherit}
+  .nav-toggle span{display:block;width:40px;height:2px;background:currentColor;margin:9px 0;transition:transform .25s}
+  .nav-open .nav-toggle span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+  .nav-open .nav-toggle span:nth-child(2){transform:translateY(-5.5px) rotate(-45deg)}
+  .site-nav{display:none;position:fixed;inset:0;z-index:1;background:#292829;color:#fff;overflow-y:auto}
+  .site-nav.open{display:block}
+  .site-nav ul{display:block;margin-top:var(--header-h);padding:0 16px;border-top:1px solid var(--line)}
+  .site-nav li{border-bottom:1px solid var(--line)}
+  .site-nav a,.site-nav a:hover,.site-nav a.active{display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-size:2.3rem;letter-spacing:-.04em;line-height:1.1;border:0}
+  .site-nav a::after{content:"";width:20px;height:20px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);margin-right:8px;flex:none}
+  body.nav-open{overflow:hidden}
+  /* while the menu is open the header always uses its dark style */
+  .nav-open .site-header,.nav-open .site-header.is-stuck{position:fixed;background:transparent;box-shadow:none;color:#fff;animation:none}
+  .nav-open .site-header .logo-light{display:block}
+  .nav-open .site-header .logo-dark{display:none}
+
+  .page-hero{--hero-floor:425px}
+  .home-hero{--hero-floor:100vh}
+}
+@media (max-width:767px){
+  .be-lockup{font-size:clamp(2.25rem,14vw,3.375rem)}
+}
+@media (max-width:560px){
+  .team-grid,.card-grid,.footer-cols{grid-template-columns:1fr}
+  .case-card h3{min-height:0}
+}
+@media (max-width:481px){
+  .ticker{font-size:2.125rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .site-header.is-stuck{animation:none}
+  .ticker-list,.ticker-list li,.team-photo img{transition:none!important}
+}

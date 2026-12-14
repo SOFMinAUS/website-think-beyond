@@ -1,0 +1,133 @@
+# Sveltia CMS settings for the Think Beyond website.
+#
+# Editors sign in at /admin/ with their GitHub account. Every save is a commit to the
+# main branch, which Netlify then builds and publishes: one deploy (15 credits) per save.
+
+backend:
+  name: github
+  repo: SOFMinAUS/think-beyond-website
+  branch: main
+  # The repository is public, so sign-in only asks GitHub for access to public
+  # repositories. If the repository is ever made private, change this to "repo".
+  auth_scope: public_repo
+  # Sign-in goes through Netlify's GitHub OAuth provider (the default base_url,
+  # https://api.netlify.com), set up in Netlify under Project configuration > Security.
+
+# Where images uploaded in the CMS are saved, and their address on the site.
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: team
+    label: Executive team
+    description: The team cards on the About Us page.
+    icon: groups
+    files:
+      - name: team
+        label: Executive team
+        file: content/team.json
+        fields:
+          - name: members
+            label: Team members
+            label_singular: Team member
+            widget: list
+            summary: '{{fields.name}}'
+            fields:
+              - { name: name, label: Name, widget: string }
+              - name: photo
+                label: Photo
+                widget: image
+                hint: Portrait photo, about 916 × 960 pixels, ideally under 500 KB.
+                media_folder: /public/images/team
+                public_folder: /images/team
+              - { name: bio, label: Short bio, widget: text }
+              - name: linkedin
+                label: LinkedIn profile
+                widget: string
+                required: false
+                hint: The full address, starting with https://
+                pattern: ['^https://', 'Use the full address, starting with https://']
+
+  - name: case_studies
+    label: Case studies
+    label_singular: Case study
+    description: Listed on the home and Clients pages, each with its own page.
+    icon: work
+    folder: content/case-studies
+    format: json
+    extension: json
+    create: true
+    delete: true
+    identifier_field: client
+    slug: '{{slug}}'
+    summary: '{{client}}: {{title}}'
+    sortable_fields:
+      fields: [order, client]
+      default: { field: order, direction: ascending }
+    media_folder: /public/images/case-studies
+    public_folder: /images/case-studies
+    fields:
+      - name: order
+        label: Order
+        widget: number
+        value_type: int
+        default: 10
+        hint: Lower numbers are listed first. The home page shows the first three.
+      - { name: client, label: Client, widget: string }
+      - { name: title, label: Title, widget: string, hint: 'Shown after the client name, e.g. "Integrated Customer Service".' }
+      - name: tag
+        label: Service
+        widget: select
+        options: ['Strategy & Advisory', 'Remediation & Optimisation', 'Implementation', 'Managed Services']
+      - { name: image, label: Image, widget: image, hint: 'Square works best, ideally under 500 KB.' }
+      - name: capabilities
+        label: Key capabilities demonstrated
+        label_singular: Capability
+        widget: list
+        field: { name: capability, label: Capability, widget: string }
+      - { name: highlight, label: Highlight, widget: text, hint: The large quote-style line under the capabilities. }
+      - { name: overview, label: Overview, widget: text, hint: Leave a blank line between paragraphs. }
+      - { name: challenge_intro, label: Challenge introduction, widget: string }
+      - name: challenges
+        label: Challenge points
+        label_singular: Challenge point
+        widget: list
+        summary: '{{fields.heading}}'
+        fields:
+          - { name: heading, label: Heading, widget: string, hint: 'Shown in bold, followed by a colon.' }
+          - { name: detail, label: Detail, widget: text }
+      - { name: value_intro, label: Partner value introduction, widget: string }
+      - name: value
+        label: Partner value points
+        label_singular: Partner value point
+        widget: list
+        summary: '{{fields.heading}}'
+        fields:
+          - { name: heading, label: Heading, widget: string, hint: 'Shown in bold, followed by a colon.' }
+          - { name: detail, label: Detail, widget: text }
+      - { name: results, label: Results, widget: text, hint: Leave a blank line between paragraphs. }
+
+  - name: contact
+    label: Contact details
+    description: The contact details in the footer of every page.
+    icon: call
+    files:
+      - name: contact
+        label: Contact details
+        file: content/contact.json
+        fields:
+          - { name: phone, label: Phone, widget: string, hint: 'As it should appear, e.g. 03 9448 2364.' }
+          - { name: email, label: Email, widget: string }
+          - name: linkedin
+            label: LinkedIn page
+            widget: string
+            required: false
+            pattern: ['^https://', 'Use the full address, starting with https://']
+          - name: offices
+            label: Offices
+            label_singular: Office
+            widget: list
+            summary: '{{fields.city}}'
+            fields:
+              - { name: city, label: City, widget: string }
+              - { name: address, label: Address, widget: text, hint: One line per line of the address. }

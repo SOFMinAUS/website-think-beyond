@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!--
+  Content Security Policy for the CMS: its code may only come from this site.
+  The exceptions are data, not code: the CMS's own fonts and icons (cdn.jsdelivr.net),
+  GitHub's API and status page, and GitHub profile pictures.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://avatars.githubusercontent.com https://raw.githubusercontent.com; media-src 'self' blob:; font-src 'self' https://cdn.jsdelivr.net; connect-src 'self' data: https://api.github.com https://www.githubstatus.com; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<title>Think Beyond website editor</title>
+</head>
+<body>
+<!--
+  Sveltia CMS 5.7.5 (MIT licence), kept in this folder instead of being loaded from a CDN,
+  so it only changes when someone deliberately updates it. See README.md, "Updating the CMS".
+-->
+<script src="/admin/sveltia-cms.js"></script>
+</body>
+</html>

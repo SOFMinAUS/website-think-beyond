@@ -1,0 +1,10 @@
+# Netlify settings for the Think Beyond website.
+# The build uses only Node.js itself (no npm packages), so there is no install step.
+
+[build]
+  command = "node build.mjs"
+  publish = "_site"
+
+[build.environment]
+  # Node.js 24 is supported until April 2028. Change this to a newer LTS version before then.
+  NODE_VERSION = "24"

@@ -1,0 +1,34 @@
+{
+  "members": [
+    {
+      "name": "Leigh Parsons",
+      "photo": "/images/team/3S1A31172.jpg",
+      "bio": "Leigh is the Chief Executive Officer of Think Beyond, leading market strategy and client engagement.",
+      "linkedin": "https://www.linkedin.com/in/leighparsons/"
+    },
+    {
+      "name": "Monika Kociolek",
+      "photo": "/images/team/Monika-profile.png",
+      "bio": "Monika is the Chief of Staff, orchestrating business operations and driving organisational effectiveness.",
+      "linkedin": "https://www.linkedin.com/in/monika-kociolek-de-szoeke-b9b09217/"
+    },
+    {
+      "name": "Sam Child",
+      "photo": "/images/team/Sam.png",
+      "bio": "Sam is the Head of Talent and Partnerships, sourcing and developing top talent and managing strategic partner relationships.",
+      "linkedin": "https://www.linkedin.com/in/samchild1/"
+    },
+    {
+      "name": "Sneh Malpani",
+      "photo": "/images/team/Sneh1.png",
+      "bio": "Sneh is the Technical and Solutions Director, architecting solutions and ensuring adherence to Salesforce best practices across all deliverables.",
+      "linkedin": "https://www.linkedin.com/in/snehmalpani/"
+    },
+    {
+      "name": "Mark Miltenburg",
+      "photo": "/images/team/mark.png",
+      "bio": "Mark is the Client Success Director, stewarding client relationships and translating business challenges into effective solutions",
+      "linkedin": "https://www.linkedin.com/in/mark-e-miltenburg/"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Netlify response headers. build.mjs copies this file to _site/_headers.
+# Until the site is on think-beyond.com.au, it turns the placeholder line below
+# into "X-Robots-Tag: noindex"; after that it removes it.
+# The Content-Security-Policy is set in the pages themselves:
+# src/layout.html for the website, public/admin/index.html for the CMS.
+
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  {{noindex}}
+
+/admin/*
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

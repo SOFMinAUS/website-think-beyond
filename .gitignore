@@ -1,0 +1,6 @@
+# The built site is made by Netlify on every change; it is never committed.
+_site/
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini

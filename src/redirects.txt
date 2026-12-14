@@ -1,0 +1,25 @@
+# Netlify redirects: old address, new address, status. The first match wins.
+# build.mjs copies this file to _site/_redirects.
+
+# Old WordPress addresses
+/latest-work/uplifting-employee-experience-through-digital-transformation/*  /case-studies/psa-products/  301
+/latest-work/business-case-for-investment-in-works-asset-management-renter-engagement-data-analytics/*  /case-studies/sonoma-bakery/  301
+/latest-work/strategic-capability-plan-and-target-state-blueprint/*  /case-studies/emona-instruments/  301
+/latest-work/*  /clients/  301
+/contact  /  301
+/contact/*  /  301
+/profiles/*  /about-us/  301
+/about/*  /about-us/  301
+/services/industries/*  /services/  301
+/case-studies  /clients/  301
+
+# Addresses from the earlier preview build, which used .html files
+/about-us.html  /about-us/  301
+/services.html  /services/  301
+/clients.html  /clients/  301
+/partners.html  /partners/  301
+/careers.html  /careers/  301
+/privacy-policy.html  /privacy-policy/  301
+/case-study-psa-products.html  /case-studies/psa-products/  301
+/case-study-sonoma-bakery.html  /case-studies/sonoma-bakery/  301
+/case-study-emona-instruments.html  /case-studies/emona-instruments/  301

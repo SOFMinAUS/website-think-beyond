@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+{{robots}}<link rel="canonical" href="{{canonical}}">
+<link rel="icon" href="/images/brand/Favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/fonts.css">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="{{bodyClass}}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="logo" href="/" aria-label="Think Beyond home">
+      <img class="logo-light" src="/images/brand/wordmark-reversed.svg" alt="Think Beyond" width="617" height="103" data-fallback="text">
+      <img class="logo-dark" src="/images/brand/wordmark-black.svg" alt="Think Beyond" width="616" height="103" data-fallback="text">
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span></button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>{{nav}}<li><a href="#contact">Contact</a></li></ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+{{content}}
+</main>
+<footer class="site-footer" id="contact">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="logo footer-logo" href="/" aria-label="Think Beyond home"><img class="m-only" src="/images/brand/wordmark-stack-reversed.svg" alt="Think Beyond" data-fallback="text"><img class="d-only" src="/images/brand/wordmark-reversed.svg" alt="Think Beyond" data-fallback="text"></a>
+      <div class="footer-cols">
+        <div>
+          {{contactLinks}}
+        </div>
+        <div>
+          {{offices}}
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="footer-tagline">Collaborate. Innovate. Succeed.</p>
+      <div class="footer-network">
+        <img src="/images/brand/salesforce-partner.svg" alt="Salesforce" width="92">
+        <p>We’re proud members of industry-leading networks, ensuring that our solutions meet global best practices.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-legal"><span>©{{year}} Think Beyond</span><a href="/privacy-policy/">Privacy Policy</a></div>
+</footer>
+<script src="/js/site.js"></script>
+</body>
+</html>

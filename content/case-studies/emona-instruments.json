@@ -1,0 +1,102 @@
+{
+  "order": 3,
+  "client": "Emona Instruments",
+  "title": "Integrated Customer Service",
+  "tag": "Implementation",
+  "image": "/images/case-studies/Enoma.png",
+  "capabilities": [
+    "Implementation",
+    "Legacy systems replacement",
+    "Automation challenges",
+    "Simplify user experience"
+  ],
+  "highlight": "Unlocked new revenue streams and delivered substantial time savings",
+  "overview": "Emona Instruments is a leading provider of innovative educational and industrial products based in Australia. Specialising in hands-on learning solutions, their products facilitate practical training in engineering and technological fields. As a manufacturing company dedicated to advancing technological education, Emona has established itself as a crucial partner for educational institutions and industrial training facilities across the country. With a focus on quality and innovation, Emona Instruments has been instrumental in shaping the next generation of engineers and technologists through their specialised training equipment and solutions.",
+  "challenge_intro": "Emona Instruments faced significant operational challenges that were impacting their business efficiency:",
+  "challenges": [
+    {
+      "heading": "Legacy technology burden",
+      "detail": "Emona was struggling with outdated systems leading to higher maintenance costs"
+    },
+    {
+      "heading": "Security vulnerabilities",
+      "detail": "Emona’s aging infrastructure created potential cybersecurity risks"
+    },
+    {
+      "heading": "Innovation barriers",
+      "detail": "Technical limitations hindered Emona’s ability to implement new solutions"
+    },
+    {
+      "heading": "System isolation",
+      "detail": "Emona’s customer service operations functioned without proper integration"
+    },
+    {
+      "heading": "Platform disconnection",
+      "detail": "Emona lacked integration with Salesforce Sales Cloud and Account Engagement"
+    },
+    {
+      "heading": "Siloed operations",
+      "detail": "Emona’s fragmented approach created inefficiencies in customer service delivery"
+    },
+    {
+      "heading": "Experience fragmentation",
+      "detail": "Emona was unable to provide seamless customer experiences"
+    },
+    {
+      "heading": "Limited enhancement options",
+      "detail": "Emona had no viable pathways to improve existing technology"
+    },
+    {
+      "heading": "Adaptation constraints",
+      "detail": "Emona faced difficulty keeping pace with evolving customer expectations"
+    },
+    {
+      "heading": "Competitive disadvantage",
+      "detail": "Technological limitations threatened Emona’s industry leadership position"
+    }
+  ],
+  "value_intro": "Think Beyond transformed Emona’s customer service operations through strategic implementation:",
+  "value": [
+    {
+      "heading": "Comprehensive assessment",
+      "detail": "Think Beyond conducted a thorough analysis of Emona’s requirements and business processes"
+    },
+    {
+      "heading": "Strategic platform selection",
+      "detail": "Think Beyond recommended Enterprise Edition over Professional Edition for Emona’s needs"
+    },
+    {
+      "heading": "Configuration-first approach",
+      "detail": "Think Beyond prioritised Salesforce Configuration over custom coding for Emona’s implementation"
+    },
+    {
+      "heading": "Business-tailored solution",
+      "detail": "Think Beyond created an implementation specifically aligned with Emona’s unique needs"
+    },
+    {
+      "heading": "Update flexibility",
+      "detail": "Think Beyond designed a solution allowing for easier process adjustments and modifications at Emona"
+    },
+    {
+      "heading": "Reduced coding complexity",
+      "detail": "Think Beyond minimised Emona’s need for complex custom development"
+    },
+    {
+      "heading": "Future-proofed integration",
+      "detail": "Think Beyond established a seamless maintenance path as Salesforce continues to evolve for Emona"
+    },
+    {
+      "heading": "Job automation",
+      "detail": "Think Beyond specialised in managing automation for Emona’s inbound service requests"
+    },
+    {
+      "heading": "Technology-business alignment",
+      "detail": "Think Beyond effectively linked solutions to Emona’s specific business challenges"
+    },
+    {
+      "heading": "Simplified client experience",
+      "detail": "Think Beyond streamlined Emona’s interfaces while maintaining comprehensive functionality"
+    }
+  ],
+  "results": "Since go-live the results have been transformative for Emona Instruments. The new integrated customer service system has unlocked new revenue streams through automated follow-up engagement, significantly increased daily customer service volume capacity, and delivered substantial time savings through process efficiency gains."
+}
